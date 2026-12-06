@@ -1,0 +1,5 @@
+Options -Indexes
+# Evita ejecutar archivos cargados por usuarios como scripts.
+<FilesMatch "\.(php[0-9]?|phtml|phar|cgi|pl|py|sh|rb)$">
+  Require all denied
+</FilesMatch>

@@ -1,0 +1,53 @@
+PUBLICARCADE – ADA 7: FINALIZACIÓN DEL PROYECTO INTEGRADOR
+
+OBJETIVO
+Concluir una aplicación web dinámica para publicar, consultar y administrar videojuegos, integrando interfaz web, scripts del servidor, base de datos, CRUD y sesiones.
+
+ARQUITECTURA
+Navegador → páginas PHP/controladores → funciones de sesión y validación → MySQLi/consultas preparadas → base de datos MySQL/MariaDB → respuesta HTML al navegador.
+
+FUNCIONALIDADES PRINCIPALES
+1. Registro e inicio de sesión.
+2. Catálogo público con búsqueda y filtro por categoría.
+3. Consulta de detalles de videojuegos.
+4. Publicación de videojuegos y carga de portada.
+5. Edición y eliminación de publicaciones propias.
+6. Cierre de sesión y protección de páginas privadas.
+
+CRUD
+CREATE: publicar.php valida los datos y registra un juego asociado al usuario autenticado.
+READ: index.php, explorar.php, juego.php y mis_juegos.php consultan y muestran publicaciones.
+UPDATE: editar.php comprueba que el usuario sea propietario y actualiza el registro.
+DELETE: eliminar.php recibe una solicitud POST, valida CSRF y elimina únicamente publicaciones del usuario autenticado.
+
+SESIONES
+includes/config.php configura la cookie de sesión. includes/funciones.php inicia y mantiene la sesión, comprueba autenticación, aplica expiración por inactividad de 30 minutos y genera/verifica tokens CSRF. login.php valida la contraseña con password_verify y regenera el identificador de sesión. logout.php invalida la sesión mediante POST.
+
+BASE DE DATOS
+usuarios(id, nombre, correo, contrasena, fecha_registro)
+juegos(id, usuario_id, titulo, descripcion, categoria, url_juego, portada, fecha_publicacion)
+Relación uno a muchos: un usuario puede publicar varios juegos. La llave foránea juegos.usuario_id referencia usuarios.id.
+
+PRUEBAS QUE DEBEN MOSTRARSE
+Registro, login correcto e incorrecto, publicar un juego, explorar/buscar, editar, eliminar, verificar que otro usuario no pueda modificar una publicación ajena, cerrar sesión e intentar acceder a una ruta privada.
+
+VIDEO (3 A 5 MINUTOS)
+0:00–0:20 Presentación del equipo y objetivo de PublicArcade.
+0:20–0:45 Abrir la URL pública y mencionar el hosting real utilizado.
+0:45–1:20 Mostrar includes/config.php, conexion.php y funciones.php; explicar conexión, sesión y validaciones.
+1:20–2:35 Demostrar publicar, consultar, editar y eliminar una publicación de prueba; explicar CREATE, READ, UPDATE y DELETE.
+2:35–3:25 Mostrar registro/login, navegación con sesión y cierre de sesión; explicar protección de rutas y CSRF.
+3:25–4:20 Mostrar búsqueda, filtro, detalle y catálogo final; mencionar la base de datos y el repositorio.
+
+ENLACES DE ENTREGA
+Sitio: [URL pública comprobada]
+GitHub: [URL del repositorio actualizado]
+Video: [URL con permisos de visualización]
+
+PENDIENTES EXTERNOS AL CÓDIGO
+- Configurar los datos reales de MySQL del hosting.
+- Importar database.sql en la base asignada por el proveedor.
+- Desplegar y probar la URL pública.
+- Subir el código actualizado a GitHub sin credenciales.
+- Grabar y compartir el video de 3 a 5 minutos.
+- Realizar comentarios constructivos a los equipos compañeros.

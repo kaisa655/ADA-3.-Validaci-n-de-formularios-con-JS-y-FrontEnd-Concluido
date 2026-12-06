@@ -1,0 +1,8 @@
+Options -Indexes
+DirectoryIndex index.php
+<FilesMatch "\.(sql|md|txt|ini|log|bak|dist)$">
+  Require all denied
+</FilesMatch>
+<FilesMatch "^(\.env|\.git|composer\.(json|lock))">
+  Require all denied
+</FilesMatch>
